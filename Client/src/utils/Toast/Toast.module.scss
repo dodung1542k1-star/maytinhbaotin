@@ -1,0 +1,31 @@
+.toast {
+  position: fixed;
+  top: 100px;
+  right: -320px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 280px;
+  padding: 14px 18px;
+  background: #2ecc71;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  transition: all 0.5s ease;
+
+  .icon {
+    font-size: 20px;
+  }
+
+  &.show {
+    right: 20px;
+    opacity: 1;
+  }
+}

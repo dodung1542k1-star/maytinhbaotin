@@ -1,0 +1,21 @@
+.product-detail {
+    max-width: 1400px;
+    margin: 20px auto;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 15px; /* thêm padding cho đẹp */
+
+    @media (max-width: 768px) {
+        padding: 0 10px;
+    }
+}
+
+.product-description {
+    width: 100%;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}

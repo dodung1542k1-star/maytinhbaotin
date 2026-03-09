@@ -1,0 +1,129 @@
+@use "../../styles/mixins" as *;
+
+.wrapper {
+  width: 100%;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+
+  .wrapper-from {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+  }
+}
+
+// 1. TOP BAR: Ẩn hoặc thu gọn trên mobile
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+
+  @include mobile {
+    display: none; // Thường ẩn topbar trên mobile để đỡ chật
+  }
+
+  .marqueeText {
+    // Nếu muốn hiện trên mobile thì cần xử lý chạy chữ
+  }
+}
+
+// 2. SEARCH BAR: Chuyển từ hàng ngang sang hàng dọc hoặc xếp chồng
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+
+  @include mobile {
+    flex-wrap: wrap; // Cho phép các phần tử rớt dòng
+    gap: 10px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    @include mobile {
+      width: 120px; // Thu nhỏ logo trên mobile
+    }
+  }
+
+  .searchBox {
+    flex: 1;
+    position: relative;
+    @include mobile {
+      order: 3; // Đưa ô search xuống dòng dưới cùng
+      min-width: 100%;
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 15px;
+
+    @include mobile {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .actionBtn {
+      @include mobile {
+        display: none; // Ẩn Hotline/Chính sách text, chỉ hiện icon nếu cần
+      }
+    }
+  }
+}
+
+// 3. MENU BAR
+.menuBar {
+  display: flex;
+  height: 45px;
+  background: #222;
+  color: #fff;
+
+  @include mobile {
+    height: auto;
+  }
+
+  .menuLeft {
+    width: 280px;
+    background: #d71920;
+    position: relative;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  .menuRight {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-x: auto; // Cho phép vuốt ngang các menu dịch vụ trên mobile
+
+    @include mobile {
+      display: none; // Hoặc chuyển vào menu hamburger
+    }
+
+    a {
+      padding: 0 15px;
+      white-space: nowrap; // Không cho chữ xuống dòng
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+}
+
+// Dropdown Menu
+.categoryDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  
+  &.staticMenu {
+    // Logic riêng cho trang chủ nếu cần hiển thị luôn
+  }
+}

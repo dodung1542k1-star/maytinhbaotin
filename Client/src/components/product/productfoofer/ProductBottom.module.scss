@@ -1,0 +1,230 @@
+.bottom-content {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Inter', sans-serif;
+
+    .tabs-header {
+        display: flex;
+        gap: 40px;
+        border-bottom: 2px solid #f0f0f0;
+        margin-bottom: 30px;
+
+        button {
+            background: none;
+            border: none;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #999;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+            transition: 0.3s;
+
+            &.active {
+                color: #0056b3;
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -2px;
+                    left: 0;
+                    width: 100%;
+                    height: 3px;
+                    background: #0056b3;
+                    border-radius: 10px;
+                }
+            }
+        }
+    }
+
+    .slider-wrapper {
+        position: relative;
+        padding: 0 10px;
+        overflow: hidden; // Quan trọng để ẩn phần trượt ra ngoài
+
+        .product-list {
+            display: flex;
+            // Dùng transition transform để mượt như file Main
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .product-item {
+            // Chia đều 5 cột (100% / 5 = 20%)
+            flex: 0 0 20%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #ececec;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s;
+        overflow: hidden;
+
+        &:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            border-color: #0056b3;
+        }
+
+        .img-wrap {
+            position: relative;
+            padding-top: 100%;
+            img {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 85%;
+                height: 85%;
+                object-fit: contain;
+            }
+            .discount-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: #ff4d4f;
+                color: #fff;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 12px;
+            }
+        }
+
+        .info-wrap {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            a, .img-link { 
+                text-decoration: none !important; 
+                outline: none;
+                box-shadow: none;
+                display: block;
+
+                // Đảm bảo khi di chuột vào Link cũng không hiện gạch chân
+                &:hover, &:focus, &:active {
+                    text-decoration: none !important;
+                }
+            }
+            .rating {
+                color: #fadb14;
+                font-size: 12px;
+                margin-bottom: 8px;
+                span {
+                    color: #8c8c8c;
+                    margin-left: 5px;
+                }
+            }
+            .img-link, 
+            .info-wrap a { 
+                text-decoration: none !important; // Chặn gạch chân từ thẻ Link
+                display: block; // Đảm bảo Link bao phủ toàn bộ vùng nội dung
+            }
+            .name {
+                font-size: 14px;
+                font-weight: 600;
+                height: 42px;
+                color: #333;
+                text-decoration: none; // Giữ nguyên cái này
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                line-height: 1.5;
+                margin: 10px 0;
+            }
+
+            .specs {
+                font-size: 12px;
+                color: #8c8c8c;
+                margin: 8px 0;
+            }
+
+            .price-row {
+                margin-top: auto;
+                display: flex;
+                flex-direction: column;
+                .current-price {
+                    color: #d4380d;
+                    font-size: 18px;
+                    font-weight: 700;
+                }
+                .old-price {
+                    color: #bfbfbf;
+                    text-decoration: line-through;
+                    font-size: 13px;
+                }
+            }
+
+            .action-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 15px;
+                padding-top: 10px;
+                border-top: 1px solid #f0f0f0;
+
+                .status {
+                    color: #52c41a;
+                    font-size: 12px;
+                    font-weight: 500;
+                }
+
+                .cart-btn {
+                    background: #f0f5ff;
+                    color: #0056b3;
+                    border: none;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: 0.3s;
+
+                    &:hover {
+                        background: #0056b3;
+                        color: #fff;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 50%;
+        z-index: 10;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background: #0056b3;
+            color: #fff;
+        }
+        &.prev {
+            left: 0;
+        }
+        &.next {
+            right: 0;
+        }
+    }
+}

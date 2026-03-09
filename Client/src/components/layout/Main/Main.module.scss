@@ -1,0 +1,303 @@
+// ./Main.module.scss
+
+// Thêm biến màu để dễ quản lý
+$red-sale: #e60000;
+$green-stock: #4cd964;
+$grey-text: #6c757d;
+$border-light: #f0f0f0;
+
+.block {
+    background: #fff;
+    padding-bottom: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    .cart-btn{
+        &:hover {
+        background: #ed1c24;
+        color: #fff;
+        }
+    }
+
+    .tabs {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        position: relative;
+        padding: 0;
+    .ava {
+        position: absolute;
+        top: -8px; /* chỉnh lên / xuống */
+        right: -60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: $red-sale;
+        color: #fff;
+        padding: 4px 65px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    }
+    li {
+        // ... (Giữ nguyên style tabs li)
+        padding: 10px 12px;
+        font-size: 13px;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &.active {
+            display: inline-block;
+            background: $red-sale;
+            color: #fff;
+            padding: 8px 22px 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+            font-weight: 600;
+        }
+    }
+  }
+}
+
+.block-header {
+    // ... (Giữ nguyên style .block-header)
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid $red-sale;
+    padding: 0 10px 0 0;
+}
+.view-all {
+    font-size: 13px;
+    color: $red-sale;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 10px;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+.product {
+    flex: 0 0 20%;
+    padding: 0 5px;
+    a, .card-link { 
+        text-decoration: none !important; 
+        color: inherit;
+        display: block;
+    }
+    .card-content {
+        border: 1px solid $border-light;
+        border-radius: 4px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+        .rating {
+            color: #f5a623;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        // Tên sản phẩm
+        .name {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 6px 0;
+            color: #333;
+
+            // Giới hạn tối đa 2 dòng + dấu ...
+            display: -webkit-box; // Bắt buộc cho -webkit-line-clamp
+            -webkit-line-clamp: 2; // Hiển thị tối đa 2 dòng
+            -webkit-box-orient: vertical; // Bắt buộc
+            overflow: hidden; // Ẩn nội dung thừa
+            text-overflow: ellipsis; // Thêm dấu ...
+
+            line-height: 1.5; // Chiều cao dòng
+            max-height: calc(1.5em * 2); // Chính xác 2 dòng (tốt hơn 3em cố định)
+
+            // Xử lý từ dài, xuống dòng tự nhiên
+            word-break: break-word; // Ngăn từ dài tràn ra ngoài
+            hyphens: auto; // Tự động gạch nối (hữu ích với tiếng Anh)
+
+            // Không thêm line-clamp chuẩn ở đây để tránh warning lint
+            // Nếu muốn hỗ trợ tương lai (khi trình duyệt hỗ trợ tốt hơn), dùng @supports:
+            @supports (line-clamp: 2) {
+                display: block;
+                line-clamp: 2;
+                max-height: none;
+            }
+        }
+        // Rating và SKU
+        .rating-sku {
+            margin-bottom: 5px;
+            .rating {
+                display: flex;
+                align-items: center;
+                color: $grey-text;
+                font-size: 13px;
+                // Thêm font-size 18px và màu vàng nếu bạn có icon sao
+            }
+            .sku {
+                color: $grey-text;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+        }
+        .stars-wrapper {
+            display: flex;
+            gap: 2px;
+            font-size: 16px;
+            line-height: 1;
+
+            .star-base {
+                position: relative;
+                display: inline-block;
+                color: #e0e0e0; // ĐÂY LÀ MÀU XÁM TRẮNG (Phần chưa đạt tới của sao)
+                user-select: none;
+                font-family: Arial, sans-serif; // Đảm bảo ký tự ★ hiển thị chuẩn
+
+                .star-fill {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    color: #ffb800; // ĐÂY LÀ MÀU VÀNG (Phần rating đạt được)
+                    overflow: hidden;
+                    white-space: nowrap;
+                    transition: width 0.3s ease; // Thêm hiệu ứng mượt
+                }
+            }
+        }
+
+        // Giá và Giảm giá
+        .price-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto; // Đẩy xuống cuối card
+            padding-top: 10px; // Khoảng cách với nội dung trên
+
+            .price-block {
+                display: flex;
+                flex-direction: column;
+                .old-price {
+                    color: $grey-text;
+                    padding-top: 10px;
+                    text-decoration: line-through;
+                    font-size: 12px;
+                }
+                .current-price {
+                    color: $red-sale;
+                    font-weight: 700;
+                    font-size: 18px;
+                }
+            }
+
+            .sale-tag {
+                background-color: $red-sale;
+                color: white;
+                font-weight: 700;
+                font-size: 12px;
+                padding: 3px 6px;
+                border-radius: 4px;
+                position: relative;
+
+                // Tạo hiệu ứng cờ/nhãn
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 100%;
+                    right: 0;
+                    width: 0;
+                    height: 0;
+                    border-style: solid;
+                    border-width: 0 5px 5px 0;
+                    border-color: transparent $red-sale transparent transparent;
+                    transform: rotate(45deg);
+                }
+            }
+        }
+
+        // Footer: Trạng thái và nút Giỏ hàng
+        .footer-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            margin-top: 5px;
+
+            .status {
+                color: $green-stock;
+                font-weight: 500;
+                font-size: 13px;
+
+                &::before {
+                    content: '✓';
+                    margin-right: 5px;
+                    font-size: 16px;
+                }
+
+                &.out-of-stock {
+                    color: $grey-text;
+                    &::before {
+                        content: '✕';
+                        color: $grey-text;
+                    }
+                }
+            }
+
+            .add-to-cart {
+                width: 35px;
+                height: 35px;
+                border-radius: 50%;
+                background-color: #e9ecef;
+                border: none;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+
+                .cart-icon {
+                    font-size: 18px;
+                    color: $grey-text;
+                }
+            }
+        }
+    }
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    font-size: 22px;
+    z-index: 10;
+
+    &.prev {
+        left: 5px;
+    }
+    &.next {
+        right: 5px;
+    }
+}

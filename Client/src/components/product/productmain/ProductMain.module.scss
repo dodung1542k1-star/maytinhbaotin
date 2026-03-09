@@ -1,0 +1,184 @@
+
+.product-main-container {
+    width: 100%;
+    max-width: 1200px;   /* Giới hạn chiều rộng tối đa */
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 8px;
+
+    @media (max-width: 768px) {
+        padding: 15px 10px;
+    }
+}
+
+.title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    border-left: 5px solid #003399;
+    padding-left: 15px;
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+        margin-bottom: 15px;
+        padding-left: 10px;
+    }
+}
+
+.product-name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #003399;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.4;
+
+    @media (max-width: 768px) {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 18px;
+    }
+}
+
+.content {
+    overflow: hidden;
+    font-size: 18px;
+    max-height: 5000px;   /* Giá trị lớn để mở rộng hoàn toàn */
+    transition: max-height 0.5s ease;
+    position: relative;
+
+    &.collapsed {
+        max-height: 360px;   /* Phải khớp với collapsedHeight trong JS */
+    }
+
+    /* Hiệu ứng mờ dần khi thu gọn */
+    &.collapsed::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+        pointer-events: none; /* Cho phép click xuyên qua nút bên dưới */
+    }
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+
+        &.collapsed {
+            max-height: 280px;   /* Giảm chiều cao thu gọn trên mobile */
+        }
+
+        &.collapsed::after {
+            height: 60px;        /* Giảm độ cao hiệu ứng mờ */
+        }
+    }
+
+    @media (max-width: 480px) {
+        font-size: 15px;
+
+        &.collapsed {
+            max-height: 220px;
+        }
+    }
+}
+
+/* Định dạng nội dung HTML (ảnh, video, v.v.) */
+.html-content {
+    width: 100%;
+    line-height: 1.6;
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 15px auto;
+    }
+
+    iframe {
+        max-width: 100%;
+        aspect-ratio: 16/9;
+        height: auto;
+    }
+
+    table {
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+        border-collapse: collapse;
+    }
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #003399;
+    margin: 30px 0 15px;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+        margin: 20px 0 12px;
+    }
+}
+
+.toggle-button-wrapper {
+    text-align: center;
+    margin-top: 30px;
+
+    @media (max-width: 768px) {
+        margin-top: 20px;
+    }
+}
+
+.toggle-button {
+    background: transparent;
+    border: 2px solid #003399;
+    border-radius: 30px;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #003399;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: #003399;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        padding: 10px 30px;
+        font-size: 15px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 8px 20px;
+        font-size: 14px;
+        border-width: 1.5px;
+    }
+}
+
+.facebook-comments-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding: 0 15px;
+
+    .fb-comments,
+    .fb-comments span,
+    iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    @media (max-width: 768px) {
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+}

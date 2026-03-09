@@ -1,0 +1,289 @@
+.wrapper {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    h2{
+        text-align: center;
+        padding: 20px;
+    }
+}
+
+.title {
+    text-align: center; // Căn giữa tiêu đề
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.buildTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #dee2e6;
+
+    th, td {
+        padding: 12px 15px;
+        border: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+
+    th {
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+}
+
+// Nút chọn linh kiện màu xanh/đỏ
+.selectBtn {
+    background-color: #d70018; // Để màu xanh nguyên bản hoặc #d70018 nếu muốn đỏ hết
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        background-color: #b30014;
+    }
+}
+
+// Phần Footer chứa giá và nút
+.buildFooter {
+    margin-top: 20px;
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.summaryTitle {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.totalPrice {
+    color: #d70018; // Chữ tổng tiền màu đỏ
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 10px;
+}
+
+// CSS cho 2 nút cuối
+.btnAddToCart {
+    background-color: #d70018; // Nút màu đỏ theo yêu cầu
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #b30014;
+    }
+}
+
+.btnReset {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #f8f9fa;
+    }
+}
+
+.price {
+    color: #d70018;
+    font-weight: bold;
+    text-align: center;
+}
+.aiBox {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    position: sticky;
+    top: 20px;
+
+    .btnConsult {
+        width: 100%;
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        &:disabled { background: #ccc; }
+    }
+
+    .aiResult {
+        margin-top: 15px;
+        font-size: 13px;
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        max-height: 400px;
+        overflow-y: auto;
+        border-left: 4px solid #007bff;
+    }
+}
+////
+/* ================= ACTION BUTTON ================= */
+
+.actionCell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.actionBtn {
+  background: linear-gradient(135deg, #dc3545, #b02a37);
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: linear-gradient(135deg, #c82333, #9f1f2c);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .actionBtn {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+/// /* ===== MAIN LAYOUT ===== */
+.mainLayout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ===== CHAT BÊN TRÁI ===== */
+.chatSection {
+    width: 35%;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== BUILD BÊN PHẢI ===== */
+.buildSection {
+    width: 65%;
+}
+
+/* ===== CHAT WINDOW ===== */
+.chatWindow {
+    height: 500px;
+    overflow-y: auto;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chatMessage {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+.user {
+    align-self: flex-end;
+    background: #007bff;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.ai {
+    align-self: flex-start;
+    background: #eaeaea;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+.chatInput {
+    display: flex;
+    gap: 5px;
+
+    input {
+        flex: 1;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 8px 14px;
+        border: none;
+        background: #007bff;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+}
+
+/* ===== TOTAL ===== */
+.totalBox {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: right;
+    color: #d70018;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 992px) {
+    .mainLayout {
+        flex-direction: column;
+    }
+
+    .chatSection,
+    .buildSection {
+        width: 100%;
+    }
+
+    .chatWindow {
+        height: 300px;
+    }
+}

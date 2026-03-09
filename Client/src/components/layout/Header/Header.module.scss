@@ -1,0 +1,494 @@
+/* ----- VARIABLES & MIXINS ----- */
+$primary-color: #d3003f;
+$white: #fff;
+$transition: 0.3s ease-in-out;
+
+/* ----- TOP BAR ----- */
+.topBar {
+    background: $primary-color;
+    color: $white;
+    height: 40px;
+    padding: 0 260px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+        width: 420px;
+
+        .dotIcon {
+            min-width: 15px;
+            min-height: 15px;
+            background: #1aff00;
+            border-radius: 50%;
+            border: 2px solid $white;
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+
+        .marqueeText {
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 12s linear infinite;
+            padding-left: 20px;
+        }
+    }
+
+    .right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        a {
+            color: $white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    }
+}
+
+/* ----- SEARCH BAR (DESKTOP) ----- */
+.searchBar {
+    padding: 20px 260px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f5f5;
+
+    .logo img {
+        height: 45px;
+        width: auto;
+    }
+}
+
+.searchBox {
+    display: flex;
+    width: 50%;
+    background: $white;
+    border-radius: 40px;
+    border: 1px solid #ccc;
+    position: relative;
+
+    .searchInput {
+        flex: 1;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 40px 0 0 40px;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchBtn {
+        background: $primary-color;
+        border: none;
+        border-radius: 0 40px 40px 0;
+        width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        i { color: $white; font-size: 18px; }
+    }
+}
+
+/* ----- SUGGEST BOX ----- */
+.suggestBox {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background: $white;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    z-index: 9999;
+    max-height: 300px;
+    overflow-y: auto;
+    animation: fadeDropdown 0.2s ease;
+
+    .suggestItem {
+        padding: 10px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+        &:hover { background: #f5f5f5; color: $primary-color; }
+        &::before { content: "🔍"; margin-right: 8px; font-size: 13px; opacity: 0.7; }
+    }
+}
+
+/* ----- ACTIONS ----- */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .actionBtn {
+        background: $primary-color;
+        color: $white;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .iconBtn {
+        position: relative;
+        background: $white;
+        border: 1px solid $primary-color;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: $primary-color;
+        font-size: 18px;
+        text-decoration: none;
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: $primary-color;
+            color: $white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+    }
+}
+
+/* ----- BOTTOM MENU BAR ----- */
+.menuBar {
+    background: $primary-color;
+    color: $white;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 260px;
+    height: 45px;
+
+    .menuLeft {
+        position: relative;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        
+        .categoryDropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 999;
+            background: $white;
+            width: 250px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+    }
+
+    .menuRight {
+        display: flex;
+        gap: 25px;
+        a {
+            color: $white;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            &:hover { opacity: 0.8; }
+        }
+    }
+}
+
+/* =============================================
+   MOBILE STYLES (Dưới 1024px)
+   ============================================= */
+
+/* Ẩn Desktop trên mobile */
+@media (max-width: 1024px) {
+    .desktopOnly { display: none !important; }
+
+    .mobileHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 15px;
+        background: $white;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+
+        .mobileLeft, .mobileRight {
+            font-size: 22px;
+            color: #d3003f;
+            display: flex;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .mobileCartIcon {
+            position: relative;
+            .badge {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: $primary-color;
+                color: $white;
+                font-size: 10px;
+                padding: 2px 5px;
+                border-radius: 10px;
+            }
+        }
+    }
+
+    /* Ô search mobile */
+    .mobileSearchInput {
+        display: flex;
+        padding: 10px;
+        background: #f9f9f9;
+        gap: 5px;
+        input {
+            flex: 1;
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background: $primary-color;
+            color: $white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 4px;
+        }
+    }
+
+    /* Side Sidebars (Menu & Cart) */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+    }
+
+    .sideMenu, .sideCart {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: 80%;
+        max-width: 300px;
+        background: $white;
+        z-index: 1001;
+        transition: transform $transition;
+        display: flex;
+        flex-direction: column;
+
+        .sideHeader {
+            padding: 15px;
+            background: $primary-color;
+            color: $white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .sideContent {
+            flex: 1;
+            overflow-y: auto;
+            color: #333;
+        }
+    }
+
+    /* Menu: Trượt từ TRÁI sang PHẢI */
+    .sideMenu {
+        left: 0;
+        transform: translateX(-100%);
+        &.open { transform: translateX(0); }
+    }
+
+    /* Cart: Trượt từ PHẢI sang TRÁI */
+    .sideCart {
+        right: 0;
+        transform: translateX(100%);
+        &.open { transform: translateX(0); }
+        
+        .miniCartItem {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .viewCartBtn {
+            margin: 15px;
+            background: $primary-color;
+            color: $white;
+            text-align: center;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    }
+}
+
+/* Màn hình lớn thì ẩn Mobile Header */
+@media (min-width: 1025px) {
+    .mobileHeader, .sideMenu, .sideCart, .overlay, .mobileSearchInput {
+        display: none !important;
+    }
+}
+
+/* ----- KEYFRAMES ----- */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.85; }
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes fadeDropdown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+// =============================================
+// MOBILE SIDE MENU - DANH MỤC
+// =============================================
+
+.sideMenu {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 80%;           // hoặc 300px nếu muốn cố định
+  max-width: 320px;
+  height: 100vh;
+  background: var(--bg-primary, #fff);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+  transition: left 0.3s ease;
+  z-index: 1001;
+  overflow-y: auto;
+
+  &.open {
+    left: 0;
+  }
+}
+
+.sideHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color, #e5e5e5);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary, #222);
+
+  i {
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--text-secondary, #666);
+  }
+}
+
+.sideContent {
+  padding: 12px 0;
+}
+
+// Danh mục cấp 1
+.mobile-category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .mobile-category-item {
+    border-bottom: 1px solid var(--border-light, #f0f0f0);
+    position: relative;
+
+    > a {
+      display: block;
+      padding: 14px 20px;
+      padding-right: 50px; // chỗ dành cho mũi tên
+      color: var(--text-primary, #222);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+
+      &:hover,
+      &:active {
+        background: var(--hover-bg, #f8f9fa);
+      }
+    }
+
+    .arrow {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--primary, #0066cc);
+      cursor: pointer;
+      padding: 10px 8px; // vùng click dễ hơn
+    }
+  }
+}
+
+// Submenu (cấp 2, cấp 3, ...)
+.mobile-submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--submenu-bg, #fafafa);
+
+  .submenu-item {
+    border-bottom: 1px solid var(--border-light, #f0f0f0);
+
+    .submenu-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px 12px 32px; // thụt vào để phân cấp
+      color: var(--text-primary, #333);
+      text-decoration: none;
+      font-size: 0.95rem;
+
+      &:hover,
+      &:active {
+        background: var(--hover-bg, #f0f4ff);
+      }
+
+      span.arrow {
+        font-size: 1.1rem;
+        color: var(--text-secondary, #999);
+      }
+    }
+
+    // Submenu cấp sâu hơn (cấp 3, cấp 4...)
+    .submenu-children {
+      background: var(--submenu-bg-deep, #f5f5f5);
+
+      .submenu-content {
+        padding-left: 48px; // thụt sâu hơn
+        font-size: 0.92rem;
+      }
+    }
+  }
+}
+

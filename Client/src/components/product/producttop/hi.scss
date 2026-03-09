@@ -1,0 +1,774 @@
+.product-container {
+    display: grid;
+    grid-template-columns: 30% 50% 20%; // 3 cột cố định ở PC
+    gap: 30px;
+    width: 1400px;
+    margin: 20px auto;
+    padding: 0 15px;
+    // Responsive: Tablet & Mobile
+    @media (max-width: 1100px) {
+        grid-template-columns: 1fr 1fr; // Chia đôi nếu màn hình vừa
+    }
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr; // Xếp chồng 1 cột duy nhất ở Mobile (Ảnh 3)
+        gap: 20px;
+    }
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-image {
+    border: 1px solid #eee;
+    padding: 10px;
+    text-align: center;
+    background: white;
+    cursor: zoom-in;
+
+    img {
+        width: 100%;
+        height: 380px;
+        object-fit: contain;
+        
+        @media (max-width: 768px) {
+            height: auto;
+            max-height: 300px;
+        }
+    }
+
+    .zoom-text {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+        color: #2563eb;
+        background-color: #f1f5f9;
+        padding: 8px;
+        border-radius: 4px;
+    }
+}
+
+.thumbnail-list {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+    overflow-x: auto;
+    padding-bottom: 5px;
+
+    .thumb-item {
+        width: 60px;
+        height: 60px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        padding: 2px;
+        flex-shrink: 0;
+
+        &.active {
+            border: 2px solid #ed1c24;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+// Bảng thông số
+.specs-section {
+    margin-top: 30px;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    font-size: 14px;
+}
+/* BẢNG THÔNG SỐ NGẮN */
+.specs-table tbody tr {
+    display: table-row;
+}
+
+/* 👇 ẨN TỪ DÒNG THỨ 5 TRỞ ĐI */
+.specs-table tbody tr:nth-child(n + 5) {
+    display: none;
+}
+
+.specs-header {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0d76f8;
+    text-align: center; /* 👈 căn giữa */
+    table-layout: fixed;
+}
+
+.specs-header {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0d76f8;
+    text-align: center; /* 👈 căn giữa */
+}
+
+.specs-table td {
+    padding: 10px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    line-height: 1.5;
+
+    word-break: break-word; /* 👈 ép xuống dòng */
+    overflow-wrap: break-word;
+}
+
+.specs-header h2 {
+    font-size: 20px; /* 👈 nhỏ hơn */
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.specs-table td {
+    padding: 12px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid #eee;
+}
+
+.specs-table .label {
+    width: 150px;
+    font-weight: bold;
+    background: #f1f1f1;
+    white-space: nowrap;
+}
+.view-more-specs {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd;
+}
+.view-more-link {
+    background: none;
+    border: none;
+    color: #0d76f8;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* MODAL CHI TIẾT */
+.specs-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+.specs-modal {
+    position: relative;
+    background: white;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.center {
+    .title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .rating {
+        font-size: 15px;
+        color: #ff9800;
+        margin-bottom: 15px;
+
+        span {
+            color: #777;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+    }
+
+    /* MÔ TẢ SẢN PHẨM - XEM THÊM */
+.desc-wrapper {
+    margin: 20px 0;
+}
+
+
+.right {
+    .policy, .hotline {
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+
+        h3 { font-size: 14px; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px; }
+        ul { padding-left: 18px; li { font-size: 13px; margin: 5px 0; } }
+        p { color: #e74c3c; font-weight: bold; margin: 5px 0; }
+    }
+}
+}
+.desc-checkmarks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.checkmark-item {
+    display: flex;
+    align-items: flex-start;
+
+    &:before {
+        content: '✓';
+        color: #007bff;           // xanh dương đẹp
+        font-weight: bold;
+        font-size: 18px;
+        margin-right: 10px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+}
+
+.toggle-desc {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 15px;
+    padding: 0;
+    font-weight: 500;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+    /* GIÁ & KHUYẾN MÃI */
+    .price-section {
+        margin: 25px 0;
+        padding: 18px;
+        background: #f8f8f8;
+        border-radius: 8px;
+    }
+
+    .old-price-row {
+        display: flex;
+        justify-content: space-between;
+        color: #999;
+        text-decoration: line-through;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .promo-price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .promo-price {
+        text-align: right;
+    }
+
+    .big-price {
+        font-size: 30px;
+        font-weight: bold;
+        color: #e74c3c;
+    }
+
+    .vat-note {
+        font-size: 13px;
+        color: #666;
+        margin-top: 4px;
+    }
+
+    .gift-promo {
+        background: #fff8e1;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 14.5px;
+        color: #d35400;
+        margin: 18px 0;
+        line-height: 1.6;
+        border: 1px solid #ffecb3;
+    }
+
+    .detail-link {
+        color: #0d76f8;
+        text-decoration: underline;
+        margin-left: 4px;
+    }
+
+.warranty {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fdfdfd;
+    border: 1px solid #ebebeb;
+    border-radius: 6px;
+    text-align: left; // Ép toàn bộ nội dung sang trái
+
+    p {
+        margin: 0 0 8px 0;    // Khoảng cách giữa các dòng vừa phải
+        padding: 0;
+        display: block;       // Để các dòng không bị nhảy lung tung
+        line-height: 1.6;     // Độ cao dòng chuẩn để chữ không dính nhau
+        color: #444;
+        font-size: 14.5px;
+        word-break: break-word; // Tránh việc chữ dài làm vỡ khung
+    }
+
+    // Xử lý các icon 💥💥💥
+    span, i {
+        margin-right: 5px;
+    }
+
+    strong {
+        color: #000;
+        font-weight: 600;
+    }
+
+    a {
+        color: #007bff;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    // Dòng bảo hành cuối cùng
+    p:last-child {
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px dashed #eee;
+        color: #d32f2f;
+        font-weight: bold;
+    }
+}
+ /* NÚT HÀNH ĐỘNG */
+    .action-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+
+    .quantity {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 500;
+    }
+
+    .quantity-input input {
+        width: 100px;
+        padding: 12px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .buy-now-btn {
+        flex: 1;
+        min-width: 280px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 18px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+
+        .buy-now-sub {
+            display: block;
+            font-size: 14px;
+            font-weight: normal;
+            margin-top: 6px;
+        }
+
+        &:hover {
+            background: #c0392b;
+        }
+    }
+
+    .bottom-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .installment-btn,
+    .add-to-cart-btn {
+        flex: 1;
+        min-width: 250px;
+        padding: 16px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .installment-btn {
+        background: #3498db;
+        color: white;
+        border: none;
+
+        .installment-sub {
+            display: block;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        &:hover {
+            background: #2980b9;
+        }
+    }
+
+    .add-to-cart-btn {
+        background: white;
+        color: #3498db;
+        border: 2px solid #3498db;
+
+        .add-to-cart-sub {
+            display: block;
+            font-size: 13px;
+            margin-top: 6px;
+            color: #666;
+        }
+
+        &:hover {
+            background: #f8fbff;
+        }
+    }
+
+/* RIGHT - CHÍNH SÁCH & HOTLINE */
+.right {
+    .policy,
+    .hotline {
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+
+            li {
+                font-size: 14px;
+                margin: 8px 0;
+                color: #555;
+            }
+        }
+
+        p {
+            font-size: 15px;
+            margin: 10px 0;
+            color: #e74c3c;
+            font-weight: 500;
+        }
+    }
+    .new-free{
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        h3 {
+            font-size: 15px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        img{
+            height: 220px;
+            width: 270px;
+            padding-top: 10px;
+        }
+    }
+}
+
+
+'use client';
+import { useState, useEffect } from 'react';
+import classNames from 'classnames/bind';
+import styles from './ProductTop.module.scss';
+import { useRouter } from 'next/navigation';
+import { useCart } from '../../contexts/CartContext';
+import Toast from '~/utils/Toast/Toast';
+
+const cx = classNames.bind(styles);
+
+interface ProductProps {
+    product: {
+        Id: number;
+        Name: string;
+        Price: number;
+        OldPrice?: number;
+        ShortDescription?: string;
+        DiscountDescription?: string;
+        ImageUrl?: string;
+        Images?: string[];
+    };
+}
+const API_BASE = process.env.NEXT_PUBLIC_API_URL;
+
+function ProductTop({ product }: ProductProps) {
+    const [isMounted, setIsMounted] = useState(false);
+    const [zoom, setZoom] = useState(false);
+    const [current, setCurrent] = useState(0);
+    const [expanded, setExpanded] = useState(false);
+    const [showFullSpecs, setShowFullSpecs] = useState(false);
+    const [showToast, setShowToast] = useState(false);
+    const [qty, setQty] = useState(1);
+
+    const router = useRouter();
+    const { addToCart } = useCart();
+
+    useEffect(() => {
+        setIsMounted(true);
+        setCurrent(0);
+    }, [product?.Id]);
+
+    if (!product) return null;
+
+    const listImages = product.Images && product.Images.length > 0 ? product.Images : [product.ImageUrl || `${API_BASE}/images/default-product.png`];
+
+    const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+        const target = e.currentTarget;
+        const fallback = `${API_BASE}/images/default-product.png`;
+        if (target.src !== fallback) target.src = fallback;
+    };
+
+    const prev = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setCurrent((prev) => (prev === 0 ? listImages.length - 1 : prev - 1));
+    };
+
+    const next = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setCurrent((prev) => (prev === listImages.length - 1 ? 0 : prev + 1));
+    };
+
+    const descriptionItems: string[] = product.ShortDescription ? product.ShortDescription.split('\n').filter((item) => item.trim() !== '') : ['Sản phẩm chính hãng', 'Bảo hành 24 tháng', 'Giao hàng toàn quốc'];
+    const visibleItems = expanded ? descriptionItems : descriptionItems.slice(0, 4);
+
+    return (
+        <div className={cx('product-container')}>
+            {/* --- LEFT SECTION --- */}
+            <div className={cx('left-section')}>
+                <div className={cx('main-image')} onClick={() => setZoom(true)}>
+                    <img src={listImages[current]} alt={product.Name} onError={handleImageError} />
+                    <span className={cx('zoom-text')}>🔍 Phóng to hình sản phẩm</span>
+                </div>
+
+                {listImages.length > 1 && (
+                    <div className={cx('thumbnail-list')}>
+                        {listImages.map((img, index) => (
+                            <div key={index} className={cx('thumb-item', { active: current === index })} onClick={() => setCurrent(index)}>
+                                <img src={img} alt={`thumb-${index}`} onError={handleImageError} />
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                <div className={cx('specs-section')}>
+                    <div className={cx('specs-header')}>
+                        <h2>THÔNG SỐ KỸ THUẬT</h2>
+                    </div>
+                    <table className={cx('specs-table')}>
+                        <tbody>
+                            <tr>
+                                <td className={cx('label')}>Sản phẩm</td>
+                                <td>{product.Name}</td>
+                            </tr>
+                            <tr>
+                                <td className={cx('label')}>Mã sản phẩm</td>
+                                <td>{product.Id}</td>
+                            </tr>
+                            <tr>
+                                <td className={cx('label')}>Tình trạng</td>
+                                <td style={{ color: '#27ae60', fontWeight: 'bold' }}>Còn hàng</td>
+                            </tr>
+                            {showFullSpecs && (
+                                <>
+                                    <tr>
+                                        <td className={cx('label')}>Bảo hành</td>
+                                        <td>36 tháng</td>
+                                    </tr>
+                                    <tr>
+                                        <td className={cx('label')}>Giao diện</td>
+                                        <td>USB, Bluetooth</td>
+                                    </tr>
+                                    <tr>
+                                        <td className={cx('label')}>VAT</td>
+                                        <td>Đã bao gồm</td>
+                                    </tr>
+                                </>
+                            )}
+                        </tbody>
+                    </table>
+                    <div className={cx('view-more-specs')}>
+                        <button className={cx('view-more-link')} onClick={() => setShowFullSpecs(!showFullSpecs)}>
+                            {showFullSpecs ? '↑ THU GỌN THÔNG SỐ' : 'XEM THÊM THÔNG SỐ ❯'}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {/* --- CENTER SECTION --- */}
+            <div className={cx('center')}>
+                <h1 className={cx('title')}>{product.Name}</h1>
+                <div className={cx('rating')}>
+                    ⭐ 5/5 <span>(12 đánh giá)</span> | <span>Đánh giá sản phẩm</span>
+                </div>
+
+                <div className={cx('desc-wrapper')}>
+                    <div className={cx('desc-checkmarks')}>
+                        {visibleItems.map((item, index) => {
+                            const cleanText = item
+                                .replace(/<[^>]*>/g, '')
+                                .replace(/&nbsp;/g, ' ')
+                                .trim();
+                            if (!cleanText) return null;
+                            return (
+                                <div key={index} className={cx('checkmark-item')}>
+                                    {cleanText}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {descriptionItems.length > 4 && (
+                        <button className={cx('toggle-desc')} onClick={() => setExpanded(!expanded)}>
+                            {expanded ? '↑ Thu gọn' : 'Xem thêm thông tin'}
+                        </button>
+                    )}
+                </div>
+
+                <div className={cx('price-section')}>
+                    {isMounted && product.OldPrice && product.OldPrice > 0 && (
+                        <div className={cx('old-price-row')}>
+                            <span className={cx('label')}>Giá niêm yết:</span>
+                            <span className={cx('old-price-text')}>{product.OldPrice.toLocaleString('vi-VN')}đ</span>
+                        </div>
+                    )}
+                    <div className={cx('promo-price-row')}>
+                        <span className={cx('label')}>Giá khuyến mại:</span>
+                        <div className={cx('promo-price')}>
+                            <span className={cx('big-price')}>{product.Price > 0 ? product.Price.toLocaleString('vi-VN') : 'Liên hệ'}đ</span>
+                            <span className={cx('vat-note')}>[Giá đã có VAT]</span>
+                        </div>
+                    </div>
+                    {product.DiscountDescription && <div className={cx('warranty')} dangerouslySetInnerHTML={{ __html: product.DiscountDescription }} />}
+                </div>
+
+                <div className={cx('action-section')}>
+                    <div className={cx('quantity-input')}>
+                        <input type="number" value={qty} onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))} min={1} />
+                    </div>
+                    <button
+                        className={cx('buy-now-btn')}
+                        onClick={async () => {
+                            await addToCart({ id: product.Id, name: product.Name, price: product.Price, image: product.ImageUrl, quantity: qty });
+                            router.push('/cart');
+                        }}
+                    >
+                        ĐẶT MUA NGAY
+                        <span className={cx('buy-now-sub')}>Nhanh chóng, thuận tiện</span>
+                    </button>
+                </div>
+
+                <div className={cx('bottom-buttons')}>
+                    <button className={cx('installment-btn')}>
+                        MUA TRẢ GÓP
+                        <span className={cx('installment-sub')}>Thẻ tín dụng, Visa, Master</span>
+                    </button>
+                    <button
+                        className={cx('add-to-cart-btn')}
+                        onClick={async () => {
+                            await addToCart({ id: product.Id, name: product.Name, price: product.Price, image: product.ImageUrl, quantity: qty });
+                            setShowToast(true);
+                        }}
+                    >
+                        CHO VÀO GIỎ
+                        <span className={cx('add-to-cart-sub')}>Mua tiếp sản phẩm khác</span>
+                    </button>
+                </div>
+            </div>
+
+            {/* --- RIGHT SECTION --- */}
+            <div className={cx('right')}>
+                <div className={cx('policy')}>
+                    <h3>CHÍNH SÁCH MUA HÀNG</h3>
+                    <ul>
+                        <li>🛡️ Bảo hành chính hãng</li>
+                        <li>🔄 Đổi mới trong 30 ngày</li>
+                        <li>💳 Trả góp 0% lãi suất</li>
+                        <li>🚚 Giao hàng toàn quốc</li>
+                    </ul>
+                </div>
+                <div className={cx('hotline')}>
+                    <h3>HOTLINE HỖ TRỢ</h3>
+                    <p>📞 0333.666.982</p>
+                    <p>📞 0323.111.118</p>
+                </div>
+            </div>
+
+            {/* ZOOM MODAL */}
+            {zoom && (
+                <div className={cx('zoom-overlay')} onClick={() => setZoom(false)}>
+                    <button className={cx('zoom-nav', 'left')} onClick={prev}>
+                        ❮
+                    </button>
+                    <div className={cx('zoom-content')}>
+                        <img src={listImages[current]} alt="zoom" />
+                        <div className={cx('counter')}>
+                            {current + 1} / {listImages.length}
+                        </div>
+                    </div>
+                    <button className={cx('zoom-nav', 'right')} onClick={next}>
+                        ❯
+                    </button>
+                </div>
+            )}
+            <Toast message="Đã thêm vào giỏ hàng" visible={showToast} onClose={() => setShowToast(false)} />
+        </div>
+    );
+}
+
+export default ProductTop;

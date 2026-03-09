@@ -1,0 +1,378 @@
+$primary-color: #3f51b5;
+$red-color: #d70018;
+$slide-transition-duration: 0.8s;
+
+.main {
+    display: flex;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    gap: 10px;
+    padding: 0 10px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        padding: 0 5px;
+    }
+}
+
+// --- CỘT TRÁI: SIDEBAR ---
+.sidebar-wrapper {
+    position: relative;
+    display: flex;
+
+    @media (max-width: 768px) {
+        display: none; // Ẩn sidebar trên mobile
+    }
+}
+
+.sidebar {
+    position: relative;
+    width: 250px;
+    background: #fff;
+    border: 1px solid #ddd;
+    z-index: 10;
+
+    @media (max-width: 992px) {
+        width: 200px;
+    }
+    @media (max-width: 768px) {
+        width: 100%;
+    }
+
+    .category-list-wrapper {
+        max-height: 550px;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+
+        &.expanded {
+            max-height: 2000px;
+        }
+    }
+
+    .category-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        .category-item {
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s ease;
+
+            .category-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 15px;
+                font-size: 14px;
+                color: #333;
+                text-decoration: none !important;
+                transition: color 0.2s ease;
+
+                span {
+                    pointer-events: none;
+                }
+
+                @media (max-width: 992px) {
+                    font-size: 13px;
+                    padding: 10px 12px;
+                }
+            }
+
+            &:hover {
+                background-color: #f8f8f8;
+
+                .category-content {
+                    color: $red-color !important;
+                    font-weight: 600;
+                    text-decoration: none !important;
+                }
+            }
+        }
+    }
+
+    .toggle-btn {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        text-align: center;
+        background: #f8f8f8;
+        border-top: 1px solid #ddd;
+        cursor: pointer;
+        font-size: 14px;
+        color: $red-color;
+        transition: background 0.3s;
+        font-weight: bold;
+
+        &:hover {
+            background: #e0e0e0;
+        }
+        @media (max-width: 768px) {
+            padding: 8px 0;
+            font-size: 13px;
+        }
+    }
+}
+
+// --- FLOATING SUB MENU (ĐA CẤP) ---
+.floating-submenu {
+    position: absolute;
+    left: 250px;
+    width: 260px;
+    background: #fff;
+    border: 1px solid #ddd;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+    ul {
+        overflow: visible;
+    }
+
+    @media (max-width: 992px) {
+        width: 220px;
+    }
+    @media (max-width: 768px) {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        border-top: 1px solid #ddd;
+        margin-left: 10px;
+    }
+}
+
+.submenu-item {
+    position: relative;
+    list-style: none;
+
+    .submenu-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 15px;
+        font-size: 14px;
+        color: #333;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+            color: $red-color !important;
+            background-color: #f9f9f9;
+            text-decoration: none !important;
+        }
+
+        .arrow {
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+    }
+
+    &:hover > .submenu-children {
+        display: block;
+    }
+}
+
+.submenu-children {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 260px;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 10000;
+
+    @media (max-width: 992px) {
+        width: 220px;
+    }
+    @media (max-width: 768px) {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        border-left: 1px solid #eee;
+        margin-left: 15px;
+    }
+}
+
+// --- PHẦN MAIN CONTENT (BÊN PHẢI) ---
+.main-content {
+    flex: 1;
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+        padding-left: 0;
+    }
+}
+
+// --- KHU VỰC TRÊN (SLIDER + BANNER PHẢI) - CHỈ TRÊN DESKTOP ---
+.main-top {
+    display: flex;
+    gap: 10px;
+    height: 400px;
+
+    @media (max-width: 1200px) {
+        height: 350px;
+    }
+    @media (max-width: 992px) {
+        height: 300px;
+    }
+    @media (max-width: 768px) {
+        display: none; // Ẩn trên mobile
+    }
+}
+
+.slider-section {
+    position: relative;
+    width: 65%;
+    overflow: hidden;
+    background-color: #333;
+    border-radius: 8px;
+
+    @media (max-width: 992px) {
+        width: 60%;
+    }
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform $slide-transition-duration ease-in-out;
+}
+
+.slide-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-right {
+    width: 34%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @media (max-width: 992px) {
+        width: 38%;
+    }
+
+    .banner-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+}
+
+// --- NÚT ĐIỀU HƯỚNG SLIDER ---
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+    z-index: 10;
+    transition: background 0.3s;
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 576px) {
+        padding: 8px;
+        font-size: 16px;
+    }
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+
+    .dot {
+        cursor: pointer;
+        height: 8px;
+        width: 8px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        transition: background-color 0.3s;
+
+        &.active,
+        &:hover {
+            background-color: #fff;
+        }
+        @media (max-width: 576px) {
+            height: 6px;
+            width: 6px;
+        }
+    }
+}
+
+// --- KHU VỰC DƯỚI (3 ẢNH NGANG) - CHỈ TRÊN DESKTOP ---
+.main-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+        display: none; // Ẩn trên mobile
+    }
+
+    .bottom-banner {
+        flex: 1;
+        max-width: calc((100% - 20px) / 3);
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+}
+
+// === SLIDER RIÊNG CHO MOBILE (CHỈ HIỆN TRÊN MOBILE) ===
+.mobile-slider {
+    display: none; // Ẩn trên desktop
+
+    @media (max-width: 768px) {
+        display: block;
+        width: 100%;
+
+        .slider-section {
+            width: 100%;
+            height: 300px; // Điều chỉnh chiều cao theo ý muốn
+            border-radius: 8px;
+        }
+    }
+}
+
+// === PHẦN KHUYẾN MÃI (ĐÃ BỎ, KHÔNG DÙNG) ===
+.mobile-deals {
+    display: none; // Ẩn hoàn toàn
+}

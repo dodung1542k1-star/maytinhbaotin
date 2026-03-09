@@ -1,0 +1,144 @@
+.wrapper {
+  background: #fff;
+
+  .container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+}
+
+/* ================= TITLE ================= */
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 20px 0;
+  line-height: 1.3;
+}
+
+/* ================= THUMBNAIL ================= */
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* ================= CONTENT ================= */
+
+.bodyContent {
+  line-height: 1.8;
+  font-size: 18px;
+  color: #333;
+  word-break: break-word;
+
+  img {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ================= FOOTER ================= */
+
+.footerMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ================= FACEBOOK ================= */
+
+.facebook-comments-wrapper {
+  width: 100%;
+  margin-top: 30px;
+
+  .fb-comments,
+  .fb-comments span,
+  .fb-comments iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .thumbnail {
+    height: 350px;
+  }
+
+  .bodyContent {
+    font-size: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .thumbnail {
+    height: 250px;
+    margin-bottom: 20px;
+  }
+
+  .bodyContent {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .footerMeta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile nhỏ */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .thumbnail {
+    height: 200px;
+  }
+}
